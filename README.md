@@ -1,10 +1,14 @@
-# Chaos-Switcher
-Encrypted Windows Steam account switcher with Chaos Fire &amp; Steam Classic themes, tray quick-switch, and game config sync.
 # Chaos Switcher
 
-A lightweight, encrypted Windows desktop **Steam Account Switcher & Manager** built with Python, Tkinter, and Win32 automation — featuring smooth **Chaos Fire** & **Steam Classic** themes, live theme-reactive Taskbar/Tray icons, bilingual UI (**Arabic / English**), and per-account Steam `userdata` game config sync.
+A lightweight, encrypted Windows desktop **Steam Account Switcher & Game Launcher** built with Python, Tkinter, and Win32 automation — featuring smooth **Chaos Fire** & **Steam Classic** themes, live theme-reactive Taskbar/Tray icons, one-click **Desktop Game Shortcuts** (auto-switch account + launch game), bilingual UI (**Arabic / English**), and per-account Steam `userdata` game config sync.
 
 ## Features
+- **Desktop Game Shortcuts (`🎮 Game Shortcuts` / `🎮 ألعاب الديسكتوب`)**:
+  - Link any Steam game, non-Steam Steam shortcut (`shortcuts.vdf`), or Desktop `.url` shortcut directly to its owning Steam account and create a Desktop `.lnk` icon (`--account` + `--launch-game`).
+  - Auto-discovers installed Steam library games (`appmanifest_*.acf` / `libraryfolders.vdf`), Steam non-Steam shortcuts (`userdata/<id3>/config/shortcuts.vdf`), and Desktop `.url` files (plus **`📂 Pick .url / Manual`** entry and **`🖼️ Browse Icon...`** for custom `.ico` / `.exe` / `.png` / `.jpg` icons, leaving original `.url` files untouched).
+  - Double-clicking a Desktop game shortcut automatically wakes a running tray/background instance (`pending_launch.json` handoff) or starts Chaos Switcher fresh, verifies Steam's real active session (`ActiveProcess\ActiveUser` + open Sign-In/Credential dialog detection), switches accounts if needed, waits until the target account is genuinely signed in, and launches the game (`steam://rungameid/<id>`).
+  - **Instant Fast-Path**: When Steam is already running and actively signed into the linked account with no open credential/login prompt, launches the game immediately without restarting Steam.
+  - Click any saved row in the **Linked Game Shortcuts** list to edit or rebind it to another account cleanly without duplicates, **`▶ Launch`** immediately, or **`Delete`** the shortcut.
 - **One-Click & Double-Click Account Switching**:
   - Double-click any account card or press **Login** to switch Steam accounts automatically.
   - Supports cached **`Saved in Steam`** instant switching (`loginusers.vdf` `AutoLogin`), Steam's classic **Sign-In** form, and Steam's **`"Who's playing?"`** account chooser (automatic `+` tile click + layout-independent Unicode `SendInput` typing, even when the Windows keyboard is set to Arabic).
@@ -14,71 +18,73 @@ A lightweight, encrypted Windows desktop **Steam Account Switcher & Manager** bu
   - Export and import password-protected `.ssvault` backup files.
   - Quick **`User`** and **`Pass`** copy buttons on each card with **automatic clipboard wipe** after a configurable timeout, plus Arabic-layout-safe `Ctrl+C / V / X / A` shortcuts inside all input fields.
 - **Two Switchable Themes (`Chaos Fire` & `Steam Classic`)**:
-  - Smooth `180ms` cubic-bezier card hover/focus transitions, subtle rounded buttons, non-blocking sheen sweep, keyboard `focus-visible` outlines, and Windows `prefers-reduced-motion` support.
+  - Smooth cubic-bezier Steam-style card hover/focus transitions, rounded glass buttons, non-blocking sheen sweep, keyboard `focus-visible` outlines, and Windows `prefers-reduced-motion` support.
   - 120-frame animated header emblems (fire ring in Chaos Fire, blue-to-white Steam gradient in Steam Classic), customizable header background (double-click or right-click header), and a 3D glowing Steam status LED (`Running` / `Sign-In Open` / `Closed`).
-  - Live theme-reactive window, Taskbar, System Tray, and `ChaosSwitcher.exe` launcher icons (runs in-process as **Chaos Switcher** in Task Manager & Windows 11 Taskbar instead of `Python`).
+  - Live theme-reactive window, Taskbar, and System Tray icons.
 - **Custom Avatars, Notes & Instant Search**:
   - Uses each account's local Steam profile avatar by default, or lets you pick any custom image per card, add notes, and filter accounts live with the search bar.
-- **System Tray Quick Switcher**:
-  - Minimize to the tray near the clock (including optional minimize-on-close) and right-click the tray icon to switch accounts with rounded avatars.
+- **System Tray Quick Switcher, Auto-Hide on Steam Launch & Single-Instance Protection**:
+  - **Auto-Hide to Background**: Automatically closes/hides the Chaos Switcher window into the System Tray (`withdraw`) as soon as Steam starts and finishes signing in (or after a Desktop game shortcut launches Steam), keeping Chaos Switcher running silently in the background near the clock (toggleable in **Settings**).
+  - Right-click the System Tray icon near the clock to switch accounts quickly with Steam-style hover rows; re-launching brings the running window forward instead of opening duplicates and forwards any Desktop game launch request cleanly.
 - **Game Config Sync (`Sync Config`)**:
   - Copy per-account `Steam\userdata\<id3>\<appid>` configs (graphics, keybinds, sensitivity) between accounts that have logged in on the PC, with automatic `_chaos_bak_*` backups and safe preservation of each account's `remotecache.vdf`.
 - **Bilingual Interface**: Instant toggle between **English** and **العربية**.
 
 ## Requirements
-- **Windows 10 / Windows 11**
-- **Python 3.11+** from [python.org/downloads](https://www.python.org/downloads/) (**Important**: check **"Add python.exe to PATH"** during setup; standard Windows Python includes Tkinter)
-- `cryptography>=41.0.0` (installed automatically by `Install & Create Shortcut.bat` or `Launch Chaos Switcher.bat`)
+- **Windows 10 / Windows 11 (64-bit)**
+- **Zero-Install Portable Ready**: This release bundles the officially signed **Python 3.11.9 Embeddable Runtime** (`CN=Python Software Foundation`), **Tkinter**, and **`cryptography`** inside `runtime\` — no Python installation or internet setup is required.
+- *(Source-only fallback)*: If running a source clone without `runtime\`, install **Python 3.11+** with **"Add python.exe to PATH"** and `cryptography>=41.0.0`.
 
 ## Quick Start
-1. Download the repository (`Code` → **`Download ZIP`** on GitHub, or extract the release archive) into any folder (for example `D:\ChaosSwitcher`).
-2. Double-click **`Install & Create Shortcut.bat`** — this installs `cryptography`, builds **`ChaosSwitcher.exe`** cleanly if needed, and creates a **Chaos Switcher** shortcut on your Desktop.
-   - Or double-click **`ChaosSwitcher.exe`** / **`Launch Chaos Switcher.bat`** directly to run without creating a Desktop shortcut.
-3. Click **`+ Add Account`** (or **`Import`** to pull usernames previously saved in Steam's `loginusers.vdf`).
+1. Download and extract the archive into any permanent folder (for example `D:\ChaosSwitcher`).
+2. Double-click **`Start Chaos Switcher.bat`** — all internal files live neatly inside `Common\`, and the app launches immediately using the bundled signed `Common\runtime\pythonw.exe` (no installation needed!).
+   - *(Optional)*: To put a **Chaos Switcher** icon with the logo on your Desktop, open **Settings** inside the app and click **`Create Logo Shortcuts`**.
+3. Click **`⚡ Quick Import All Saved`** inside **`Import`** to pull all accounts already saved in Steam **without typing any username or password**, or click **`+ Add Account`** to add accounts with encrypted credentials (custom `.png` / `.jpg` / `.ico` avatars supported!).
+
+> **Why signed `Common\runtime\pythonw.exe` instead of a custom `.exe` wrapper or batch installer?**  
+> Unsigned `.exe` wrappers and `.bat` scripts that drop Desktop `.lnk` files often trigger false-positive behavior shields (`FileRepMalware` / `IDP.Generic`). Launching directly via **`Start Chaos Switcher.bat`** into the **`Python Software Foundation`**-signed `runtime\pythonw.exe` (with pure in-process Win32 `GDI+` image handling and zero background PowerShell processes) runs cleanly with zero antivirus warnings.
 
 ## Important Notes & Troubleshooting
 - **Steam Guard / 2FA**: Non-2FA accounts and already-authorized `Saved in Steam` accounts sign in automatically. If Steam prompts for a Steam Guard Mobile Authenticator / Email code, Chaos Switcher still launches Steam and fills your username and password — you just approve the 2FA code once.
-- **Windows SmartScreen (`Windows protected your PC`)**: Because `ChaosSwitcher.exe` is not paid code-signed, Windows may show a SmartScreen prompt on first launch from the internet. Click **More info → Run anyway**, or delete `ChaosSwitcher.exe` and run **`Install & Create Shortcut.bat`** / **`Launch Chaos Switcher.bat`** to compile `ChaosSwitcher.exe` fresh from `launcher.cs` directly on your own PC.
 - **Admin Elevation (UIPI)**: Run Steam normally (not as Administrator), or run both at the same elevation level — Windows blocks `SendInput` auto-typing into an elevated Steam window from a standard app.
-- **`Python 3.11+ was not found in PATH`**: Re-run the Python installer and make sure **"Add python.exe to PATH"** is checked.
 - **`Sync Config` requires 2+ cached Steam accounts**: Both source and destination accounts must have logged into Steam on that PC at least once so their `Steam\userdata\<id3>` folders exist.
 
 ## Project Structure
 ```text
-ChaosSwitcher.exe                # Native Windows GUI launcher (hosts python3xx.dll in-process as Chaos Switcher)
-launcher.cs                      # C# launcher source (auto-locates Python, ensures deps, embeds Python DLL)
-ChaosSwitcher.pyw                # Python windowless GUI entrypoint
-Launch Chaos Switcher.bat        # Batch launcher (auto-checks Python & dependencies, builds/runs EXE)
-Install & Create Shortcut.bat    # One-click dependency installer, EXE builder & Desktop shortcut setup
-app.py                           # Main application UI & theme/account orchestration
-card_effects.py                  # Animated cards, glows, sheen, LED shader, rounded buttons & vector icons
-vault.py                         # DPAPI / Master Password encrypted storage & .ssvault backups
-steam_service.py                 # Registry, loginusers.vdf management, Steam lifecycle & userdata sync
-win_automation.py                # Win32 window capture, chooser detection & Unicode SendInput typing
-tray.py                          # Native Win32 System Tray notification icon
-avatar_utils.py                  # Steam avatar cache, rounded resizing & header background rendering
-i18n.py                          # English & Arabic localization strings
-assets/                          # Icons, header fire backdrop, 120-frame fire & blue emblem loops
-tests/test_switcher.py           # Automated unit & UI interaction test suite
-requirements.txt                 # Python dependencies
-LICENSE                          # Free personal use & copyright notice (mohannedmostafu)
+Start Chaos Switcher.bat         # Single clean one-click launcher at folder root
+Common/                          # All internal app files, assets, and portable Python runtime
+  runtime/                       # Self-contained signed Python 3.11.9 + Tkinter + cryptography
+  ChaosSwitcher.pyw              # Python windowless GUI entrypoint
+  app.py                         # Main application UI & theme/account orchestration
+  card_effects.py                # Animated cards, glows, sheen, LED shader, rounded buttons & glass inputs
+  vault.py                       # DPAPI / Master Password encrypted storage & .ssvault backups
+  steam_service.py               # Registry, loginusers.vdf management, Steam lifecycle & userdata sync
+  win_automation.py              # Win32 window capture, chooser detection & Unicode SendInput typing
+  tray.py                        # Native Win32 System Tray notification icon
+  avatar_utils.py                # In-process GDI+ image loader/resizer (.ico/PNG/JPG) & header backdrop
+  i18n.py                        # English & Arabic localization strings
+  setup_shortcuts.py             # Win32 IShellLinkW helper for logo & per-game Desktop shortcuts
+  launcher.cs                    # Optional C# native host launcher source
+  assets/                        # Icons, header fire backdrop, 120-frame fire & blue emblem loops
+  tests/test_switcher.py         # Automated unit & UI interaction test suite (29 tests)
+  requirements.txt               # Python dependencies
+  LICENSE                        # Free personal use & copyright notice (mohannedmostafu)
 ```
 
 ## Privacy & Security
-- Your saved Steam credentials live exclusively on your own machine inside the `data/` folder (`data/accounts.vault`, `data/settings.json`), which is excluded via `.gitignore` so personal accounts are never committed to GitHub.
+- Your saved Steam credentials, settings, and linked game shortcut mappings live exclusively on your own machine inside `Common\data\` (`accounts.vault`, `settings.json`, `game_shortcuts.json`, `game_icons/`), which is excluded via `.gitignore` so personal accounts are never committed to GitHub.
 
 ## Running Tests
 ```bash
-python -m unittest discover -s tests -v
+python -m unittest discover -s Common/tests -v
 ```
-
-## License
-Copyright © 2026 **mohannedmostafu** — Free for personal use; all rights reserved. See [LICENSE](LICENSE).
 
 ---
 
 ## دليل الاستخدام السريع (بالعربي)
-1. ثبّت **Python 3.11+** من الموقع الرسمي وتأكد من تفعيل خيار **`Add python.exe to PATH`** أثناء التثبيت.
-2. فك ضغط البرنامج في أي مجلد، واضغط دبل كليك على **`Install & Create Shortcut.bat`** لتثبيت المكتبات وإنشاء أيقونة على سطح المكتب (أو شغّل **`ChaosSwitcher.exe`** مباشرة).
-3. اضغط **`+ إضافة حساب`** أو **`استيراد من ستيم`** لجلب الحسابات المحفوظة مسبقاً على جهازك، واضغط دبل كليك على أي بطاقة حساب للتبديل التلقائي.
-4. لو ظهر تحذير **Windows SmartScreen** عند فتح `ChaosSwitcher.exe` لأول مرة: اضغط **`More info`** ثم **`Run anyway`** (أو احذف ملف الـ `.exe` وشغّل `Install & Create Shortcut.bat` ليبنيه على جهازك مباشرة من `launcher.cs`).
+1. فك ضغط البرنامج في أي مجلد ثابت على جهازك — هتلاقي جواه ببساطة مجلد **`Common`** (فيه كل ملفات النظام وبيئة التشغيل الموقّعة) وجنبه ملف تشغيل واحد فقط: **`Start Chaos Switcher.bat`**.
+2. اضغط دبل كليك على **`Start Chaos Switcher.bat`** لتشغيل البرنامج مباشرة فوراً بدون تثبيت Python أو أي برامج إضافية.
+   - *(اختياري: لو حابب تعمل أيقونة باللوجو على سطح المكتب، افتح **الإعدادات** من جوه البرنامج واضغط **`إنشاء أيقونات اللوجو`**).*
+3. اضغط **`⚡ استيراد الكل بدون باسورد`** من زر **`استيراد من ستيم`** لجلب الحسابات المتسجلة في ستيم فوراً بدون كتابة يوزر ولا باسورد (أو اضغط **`+ إضافة حساب`** لحفظ اليوزر والباسورد مشفّرين مع اختيار صورة للحساب بصيغ `.png` / `.jpg` / `.ico`).
+4. لتشغيل أي لعبة من الديسكتوب على حسابها تلقائياً: افتح **`🎮 ألعاب الديسكتوب`** من الشاشة الرئيسية، اختر اللعبة (أو أضف ملف `.url` / `GameID` يدوياً)، حدّد الحساب المالك لها، واضغط **`📌 إنشاء أيقونة على الديسكتوب`** — وبعدها دبل كليك على أيقونة اللعبة من بره هيبدّل حساب ستيم للحساب الصحيح (أو يفتح اللعبة فوراً لو الحساب مفتوح بالفعل) ويشغلها تلقائياً، وتقدر تضغط على أي لعبة محفوظة تحت لتعديل حسابها أو تشغيلها أو حذفها.
+5. **العمل في الخلفية تلقائياً**: بمجرد ما ستيم يشتغل ويسجل دخول (أو بعد تشغيل أي لعبة من الديسكتوب)، نافذة البرنامج بتتقفل تلقائياً وتفضل شغالة في الخلفية جنب الساعة (**System Tray**) — وتقدر تتحكم في الميزة دي من **الإعدادات**.

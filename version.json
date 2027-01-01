@@ -1,5 +1,7 @@
 {
-  "version": "1.6.0",
+  "version": "1.7.0",
   "repo": "mohannedmostafu-glitch/Chaos-Switcher",
-  "url": "https://github.com/mohannedmostafu-glitch/Chaos-Switcher"
+  "url": "https://github.com/mohannedmostafu-glitch/Chaos-Switcher",
+  "download_url": "",
+  "notes": "In-app auto-updater with startup popup, download progress bar, automatic restart, and full user data preservation."
 }

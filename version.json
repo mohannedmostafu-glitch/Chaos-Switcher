@@ -1,9 +1,9 @@
 {
-  "version": "1.7.1",
+  "version": "1.7.2",
   "repo": "mohannedmostafu-glitch/Chaos-Switcher",
   "url": "https://github.com/mohannedmostafu-glitch/Chaos-Switcher",
   "download_url": "",
   "patch_url": "",
   "force_full": false,
-  "notes": "Lightweight patch updater (~130 KB, installs in seconds), 20-connection parallel full-package fallback, live speed & fixed BiDi progress bar, and redesigned UpdateDialog."
+  "notes": "Fixed Desktop game shortcuts opening Steam account without launching the game: direct steam.exe -applaunch IPC for Steam AppIDs, 2.5s settle delay for freshly started Steam, longer 60-90s post-login/2FA wait, launch_game_id preserved through session-only password prompts & manual logins, and 64KB offline session log scan."
 }

@@ -16,7 +16,7 @@
 - **ثيمين ومظهر مريح + نسخ إعدادات الألعاب + تحديث تلقائي من داخل البرنامج**: بدّل بين ثيم **Chaos Fire** و**Steam Classic**، وبين عرض **البطاقات** أو **الصفوف المضغوطة**، وانسخ إعدادات أي لعبة (`userdata`) بين حساباتك، وعند نزول إصدار جديد على GitHub تظهر لك نافذة إشعار تلقائياً لتحميله وتثبيته بشريط تحميل داخل البرنامج مع إعادة التشغيل وحفظ بياناتك (`Common\data\`) بالكامل.
 
 ## التشغيل في 3 خطوات (ويندوز 10 / 11 — 64 بت)
-1. حمّل ملف الأرشيف (**`Chaos Switcher V1.7.1.zip`**) وفك الضغط في أي مجلد ثابت (مثل `D:\ChaosSwitcher`).
+1. حمّل ملف الأرشيف (**`Chaos Switcher V1.7.2.zip`**) وفك الضغط في أي مجلد ثابت (مثل `D:\ChaosSwitcher`).
 2. اضغط دبل كليك على **`Start Chaos Switcher.bat`** — يعمل البرنامج فوراً ببيئة بايثون الرسمية الموقّعة داخل `Common\runtime\` بدون أي تثبيت وبدون تحذيرات حماية. *(اختياري: من **الإعدادات** تقدر تعمل أيقونة باللوجو على الديسكتوب).*
 3. اضغط **`استيراد من ستيم`** -> **`⚡ استيراد الكل بدون باسورد`** أو **`+ إضافة حساب`** وابدأ الاستخدام فوراً.
 
@@ -40,7 +40,7 @@ A lightweight, encrypted Windows **Steam Account Switcher & Game Launcher** with
 - **Encrypted Vault & `userdata` Config Sync**: Protected by Windows **DPAPI** or a **Master Password** (PBKDF2 + Fernet), encrypted `.ssvault` backups, auto clipboard wipe, and safe per-game `userdata` config sync (`_chaos_bak_*` backups).
 
 ### Quick Start (Windows 10 / 11 64-bit)
-1. Extract **`Chaos Switcher V1.7.1.zip`** into any permanent folder (e.g. `D:\ChaosSwitcher`).
+1. Extract **`Chaos Switcher V1.7.2.zip`** into any permanent folder (e.g. `D:\ChaosSwitcher`).
 2. Double-click **`Start Chaos Switcher.bat`** — runs zero-install via the bundled signed **Python 3.11.9** runtime inside `Common\runtime\`. *(Optional: open **Settings** -> **Create Logo Shortcuts** to pin a Desktop icon).*
 3. Click **`Import`** -> **`⚡ Quick Import All Saved`** or **`+ Add Account`**.
 
